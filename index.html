@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="MATH NOVA — The Battle of Intelligence. 四則演算で頂点を目指せ。">
+  <title>MATH NOVA — Rise Beyond Limits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MATH NOVA home"><span class="brand-mark">MN</span><span>MATH <b>NOVA</b></span></a>
+    <div class="top-right"><span class="online-dot"></span><span>SEASON 01</span><button class="icon-btn" id="soundToggle" aria-label="効果音切替">♫</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="eyebrow">THE BATTLE OF INTELLIGENCE</div>
+        <h1>RISE BEYOND<br><span>LIMITS.</span></h1>
+        <p>計算力を武器に、ランキングの頂点へ。</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="rankStart">RANK MATCH <span>↗</span></button>
+          <button class="secondary-btn" id="practiceStart">PRACTICE MODE</button>
+        </div>
+      </div>
+      <div class="dashboard">
+        <article class="rank-panel panel">
+          <div class="panel-head"><span>YOUR RANK</span><span class="season">SEASON 01</span></div>
+          <div class="rank-emblem bronze" id="homeEmblem"><div class="emblem-crown">♛</div><div class="emblem-wings">‹‹</div><div class="emblem-shield">✦</div></div>
+          <div class="rank-name" id="rankName">BRONZE <small>C</small></div>
+          <div class="points"><strong id="points">0</strong><span> RATING POINTS</span></div>
+          <div class="progress"><i id="rankProgress"></i></div>
+          <div class="progress-label"><span id="progressFrom">0 PT</span><span id="progressTo">500 PT</span></div>
+        </article>
+        <article class="stats-panel panel">
+          <div class="panel-head"><span>PLAYER RECORD</span><span class="muted">LOCAL DATA</span></div>
+          <div class="stats-grid">
+            <div><strong id="wins">0</strong><span>WINS</span></div>
+            <div><strong id="losses">0</strong><span>LOSSES</span></div>
+            <div><strong id="winRate">—</strong><span>WIN RATE</span></div>
+            <div><strong id="bestStreak">0</strong><span>BEST STREAK</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="panel-head"><span>QUICK PLAY</span><span class="muted">SELECT MODE</span></div>
+          <button class="mode-row" id="quickPractice"><span class="mode-icon">＋</span><span><b>練習モード</b><small>自分のペースで実力アップ</small></span><span class="arrow">›</span></button>
+          <button class="mode-row" id="quickRanks"><span class="mode-icon crossed">⚔</span><span><b>ランクマッチ</b><small>CPUとの真剣勝負・先取10問</small></span><span class="arrow">›</span></button>
+        </article>
+      </div>
+      <section class="rank-list panel">
+        <div class="panel-head"><span>RANK SYSTEM</span><span class="muted">CLIMB THE LADDER</span></div>
+        <div class="rank-chips" id="rankChips"></div>
+      </section>
+      <footer>© 2026 MATH NOVA <span>RISE BEYOND LIMITS</span></footer>
+    </section>
+
+    <section id="gameView" class="view">
+      <div class="game-top"><button class="back-btn" id="backHome">← LOBBY</button><span class="game-mode" id="gameMode">RANK MATCH</span><span class="difficulty" id="difficultyLabel">NORMAL</span></div>
+      <div class="match-score" id="matchScore">
+        <div><small>YOU</small><strong id="playerScore">0</strong></div><div class="versus">VS</div><div><small>CPU RIVAL</small><strong id="cpuScore">0</strong></div>
+      </div>
+      <div class="question-panel panel">
+        <div class="question-meta"><span id="questionCount">QUESTION 01</span><span>MENTAL CALCULATION</span></div>
+        <div class="question" id="question">12 × 8 <i>= ?</i></div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+      <div class="game-foot"><span id="gameHint">正しい答えを選択しよう。</span><button class="text-btn" id="quitGame">試合を終了する</button></div>
+    </section>
+
+    <section id="resultView" class="view">
+      <div class="result-card panel">
+        <div class="eyebrow">MATCH RESULT</div>
+        <div class="result-title" id="resultTitle">VICTORY</div>
+        <p id="resultDescription">見事な勝利！</p>
+        <div class="result-score"><div><small>YOUR SCORE</small><strong id="resultPlayer">10</strong></div><span>—</span><div><small>CPU SCORE</small><strong id="resultCpu">7</strong></div></div>
+        <div class="rating-change" id="ratingChange">+25 RATING POINTS</div>
+        <button class="primary-btn full" id="rematch">もう一度プレイ <span>↗</span></button>
+        <button class="secondary-btn full" id="resultHome">ロビーに戻る</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
